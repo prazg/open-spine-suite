@@ -1,0 +1,20 @@
+{
+  "name": "OpenSpineSuite — Sagittal Deformity, Cervical Myelopathy & Spinal TB Triage",
+  "short_name": "OpenSpineSuite",
+  "description": "Zero-build, zero-PHI, offline-first browser PWA for spinopelvic sagittal balance & PSO/SPO osteotomy simulation, TLICS/SINS/NOMS triage, cervical OPLL K-line & MSCC/MCC/mJOA grading, and Pott's spine Rajasekaran & SITE instability navigation.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "categories": ["medical", "education", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenSpineSuite — Sagittal Deformity, Cervical Myelopathy &amp; Spinal TB Triage</title>
+  <meta
+    name="description"
+    content="Zero-build, zero-PHI, offline-first GitHub Pages PWA for spinopelvic sagittal balance &amp; PSO/SPO osteotomy simulation (SRS-Schwab), TLICS &amp; SINS/NOMS triage, cervical OPLL K-line &amp; MSCC/MCC/mJOA grading, and Pott's spine Rajasekaran &amp; SITE instability navigation."
+  />
+  <meta name="author" content="Dr Prajwal Ghimire" />
+  <meta name="theme-color" content="#070d18" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to main workspace</a>
+
+  <!-- Persistent Suite Ribbon (.prazg-suite-bar) -->
+  <nav id="suite-bar" class="prazg-suite-bar no-print" aria-label="PrazG Open-Science Suite Navigation">
+    <div class="suite-bar-inner">
+      <a href="https://prazg.github.io/" class="suite-brand" target="_blank" rel="noopener noreferrer">
+        <span class="suite-brand-dot" aria-hidden="true"></span>
+        <span>prazg.github.io <span class="suite-brand-sub">· Central Observatory</span></span>
+      </a>
+
+      <div class="suite-nav-links">
+        <a class="suite-nav-link" href="https://prazg.github.io/open-neurophys/" target="_blank" rel="noopener noreferrer">OpenNeuroPhys</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-awake-map/" target="_blank" rel="noopener noreferrer">OpenAwakeMap</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/open-cranio-plan/" target="_blank" rel="noopener noreferrer">OpenCranioPlan</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/neurocorridor-3d/" target="_blank" rel="noopener noreferrer">NeuroCorridor-3D</a>
+        <a class="suite-nav-link" href="https://prazg.github.io/cns5-audit/" target="_blank" rel="noopener noreferrer">CNS5-Audit</a>
+        <a class="suite-nav-link" href="#references-section">Evidence (5 PMIDs)</a>
+      </div>
+
+      <div class="suite-bar-actions">
+        <span class="suite-samd-pill" title="Educational &amp; Research Software — Not a Medical Device">Non-SaMD · Zero-PHI</span>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Switch to light ivory-slate theme"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+            </svg>
+          </span>
+          <span id="theme-toggle-label">Light Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="hero-header no-print">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-overline">Open-Access Spine Biomechanics, Myelopathy &amp; Infection Triage PWA</div>
+        <h1 class="hero-title">OpenSpineSuite — Sagittal Osteotomy, Cervical K-Line &amp; Pott's Instability Navigator</h1>
+        <p class="hero-subtitle">
+          Zero-upload spinopelvic sagittal balance caliper (<strong>PI, PT, SS, LL, TK, PI-LL, SVA, TPA</strong>) with live geometric <strong>PSO / SPO osteotomy</strong> rotation, <strong>AO/TLICS</strong> &amp; <strong>SINS/NOMS</strong> scoring, sagittal <strong>C2–C7 K-Line</strong> &amp; <strong>MSCC/MCC/mJOA</strong> cervical myelopathy bench, and <strong>Rajasekaran Spine-at-Risk</strong> + <strong>SITE</strong> spinal TB triage.
+        </p>
+      </div>
+
+      <div class="case-bar-card">
+        <div class="case-bar-row">
+          <div class="field-group">
+            <label for="case-id-input" class="field-label">De-Identified Case ID (Zero-PHI — Never Enter Patient Name)</label>
+            <input id="case-id-input" class="input-control" type="text" value="SPINE-2026-01" autocomplete="off" spellcheck="false" />
+          </div>
+          <button type="button" id="print-spine-plan-btn" class="btn-primary">Print Spine Plan</button>
+        </div>
+        <div class="btn-row">
+          <span class="badge badge--emerald">100% Browser-Local</span>
+          <span class="badge badge--cyan">Offline PWA Ready</span>
+          <span class="badge badge--amber">Keyboard Tabs 1–3</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Tabs Bar -->
+  <nav class="tabs-nav no-print" aria-label="OpenSpineSuite Modules">
+    <div class="container">
+      <div class="tabs-list" role="tablist">
+        <button type="button" id="tab-btn-1" class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-panel-1" data-tab="1">
+          <span class="tab-num">01</span><span>Sagittal Balance, PSO/SPO &amp; Trauma/Oncology</span>
+        </button>
+        <button type="button" id="tab-btn-2" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-2" data-tab="2">
+          <span class="tab-num">02</span><span>Cervical Myelopathy, K-Line &amp; mJOA</span>
+        </button>
+        <button type="button" id="tab-btn-3" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-panel-3" data-tab="3">
+          <span class="tab-num">03</span><span>Spinal TB (Pott's), SITE &amp; Spine Plan</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main id="main-workspace" class="no-print">
+    <div class="container">
+      <!-- TAB 1: Sagittal Balance, PSO/SPO Osteotomy and Trauma/Oncology Triage -->
+      <section id="tab-panel-1" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-1">
+        <div class="section-card stack-sm">
+          <h2>Built-In Standing Deformity Phantoms &amp; Local Radiograph Caliper</h2>
+          <div id="sagittal-phantom-grid" class="preset-chip-grid" role="group" aria-label="Standing sagittal deformity phantoms"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="section-card stack-sm">
+            <div class="btn-row" style="justify-content: space-between;">
+              <h3 style="margin:0;">Interactive Lateral Spine Radiograph &amp; Osteotomy Canvas</h3>
+              <div class="btn-row">
+                <button type="button" id="sagittal-reset-landmarks-btn" class="btn-secondary">Reset Phantom Landmarks</button>
+                <button type="button" id="sagittal-clear-xray-btn" class="btn-secondary">Clear Local Image</button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="sagittal-xray-upload" class="field-label">Local Lateral X-Ray (Zero Upload)</label>
+                <input id="sagittal-xray-upload" class="input-control" type="file" accept="image/*" />
+              </div>
+              <div class="field-group">
+                <label for="sagittal-active-landmark-select" class="field-label">Click-to-Place or Drag Landmark</label>
+                <select id="sagittal-active-landmark-select" class="select-control">
+                  <option value="femHead">Femoral Head Center (FH)</option>
+                  <option value="s1Post">S1 Endplate Posterior (S1-P)</option>
+                  <option value="s1Ant">S1 Endplate Anterior (S1-A)</option>
+                  <option value="l1Post">L1 Endplate Posterior (L1-P)</option>
+                  <option value="l1Ant">L1 Endplate Anterior (L1-A)</option>
+                  <option value="t1Post">T1 Endplate Posterior (T1-P)</option>
+                  <option value="t1Ant">T1 Endplate Anterior (T1-A)</option>
+                  <option value="c7Center">C7 Plumbline Center (C7)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="sagittal-facing-select" class="field-label">Radiograph Facing</label>
+                <select id="sagittal-facing-select" class="select-control">
+                  <option value="right">Patient Facing Right (Standard)</option>
+                  <option value="left">Patient Facing Left</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="sagittal-xray-opacity" class="field-label">Uploaded Image Opacity</label>
+                <input id="sagittal-xray-opacity" class="range-control" type="range" min="0.15" max="1" step="0.05" value="0.75" />
+              </div>
+              <div class="field-group">
+                <label for="sagittal-scale-input" class="field-label">Calibration (px / mm)</label>
+                <input id="sagittal-scale-input" class="input-control" type="number" min="0.25" max="3.5" step="0.02" value="0.72" />
+              </div>
+              <div class="field-group">
+                <label for="sagittal-age-input" class="field-label">Patient Age (yrs, Target Norm)</label>
+                <input id="sagittal-age-input" class="input-control" type="number" min="18" max="95" step="1" value="68" />
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="sagittal-canvas" width="660" height="740" aria-label="Interactive lateral spine sagittal balance and osteotomy canvas"></canvas>
+            </div>
+            <div id="sagittal-clinical-note" class="alert-box"></div>
+          </div>
+
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <div class="btn-row" style="justify-content: space-between;">
+                <h3 style="margin:0;">Pre-Op Spinopelvic &amp; SRS-Schwab Metrics</h3>
+                <span id="roussouly-summary-badge" class="badge badge--cyan">Morphotype</span>
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">PI (PT + SS)</div>
+                  <div id="kpi-pi-val" class="kpi-tile-val">58°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Pelvic Tilt (PT)</div>
+                  <div id="kpi-pt-val" class="kpi-tile-val">32°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Sacral Slope</div>
+                  <div id="kpi-ss-val" class="kpi-tile-val">26°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Lumbar Lordosis</div>
+                  <div id="kpi-ll-val" class="kpi-tile-val">18°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">PI - LL Mismatch</div>
+                  <div id="kpi-pill-val" class="kpi-tile-val">40°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">SVA (C7–S1)</div>
+                  <div id="kpi-sva-val" class="kpi-tile-val">+115 mm</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">T1 Pelvic Angle</div>
+                  <div id="kpi-tpa-val" class="kpi-tile-val">35°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Thoracic Kyphosis</div>
+                  <div id="kpi-tk-val" class="kpi-tile-val">26°</div>
+                </div>
+              </div>
+
+              <div id="schwab-summary-box" class="alert-box"></div>
+              <div id="age-targets-summary" class="code-summary"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>Live PSO / SPO Osteotomy Geometric Simulator</h3>
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="osteotomy-type-select" class="field-label">Osteotomy Technique</label>
+                  <select id="osteotomy-type-select" class="select-control">
+                    <option value="none">None (Pre-Op Baseline)</option>
+                    <option value="pso" selected>PSO — Pedicle Subtraction (15–35°)</option>
+                    <option value="spo">SPO — Smith-Petersen / Ponte (5–15°)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="osteotomy-level-select" class="field-label">Lumbar Level (L2–L5)</label>
+                  <select id="osteotomy-level-select" class="select-control">
+                    <option value="L2">L2</option>
+                    <option value="L3" selected>L3</option>
+                    <option value="L4">L4</option>
+                    <option value="L5">L5</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="osteotomy-angle-range" class="field-label">
+                  Wedge Resection Angle: <strong id="osteotomy-angle-val">30°</strong>
+                </label>
+                <input id="osteotomy-angle-range" class="range-control" type="range" min="0" max="35" step="1" value="30" />
+              </div>
+
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Post-Op LL</div>
+                  <div id="kpi-post-ll-val" class="kpi-tile-val">48°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Post-Op PI-LL</div>
+                  <div id="kpi-post-pill-val" class="kpi-tile-val">10°</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Post-Op SVA</div>
+                  <div id="kpi-post-sva-val" class="kpi-tile-val">+25 mm</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Post-Op PT</div>
+                  <div id="kpi-post-pt-val" class="kpi-tile-val">22°</div>
+                </div>
+              </div>
+
+              <div id="osteotomy-note-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>AO / TLICS Trauma Score (0–10 · Vaccaro 2005)</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="tlics-morph-select" class="field-label">Morphology</label>
+                  <select id="tlics-morph-select" class="select-control">
+                    <option value="1">Compression (1)</option>
+                    <option value="2" selected>Burst Fracture (2)</option>
+                    <option value="3">Translation / Rotation (3)</option>
+                    <option value="4">Distraction (4)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="tlics-plc-select" class="field-label">PLC Integrity</label>
+                  <select id="tlics-plc-select" class="select-control">
+                    <option value="0">Intact (0)</option>
+                    <option value="2" selected>Suspected / Indeterminate (2)</option>
+                    <option value="3">Disrupted / Injured (3)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="tlics-neuro-select" class="field-label">Neurology</label>
+                  <select id="tlics-neuro-select" class="select-control">
+                    <option value="0">Intact (0)</option>
+                    <option value="2">Nerve Root / Complete SCI (2)</option>
+                    <option value="3" selected>Incomplete SCI / Cauda Equina (3)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="tlics-result-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>SINS (0–18 · Fisher 2010) &amp; Bilsky ESCC / NOMS Oncology</h3>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="sins-loc-select" class="field-label">Location</label>
+                  <select id="sins-loc-select" class="select-control">
+                    <option value="3" selected>Junctional O-C2/C7-T2/T11-L1/L5-S1 (3)</option>
+                    <option value="2">Mobile C3-C6 / L2-L4 (2)</option>
+                    <option value="1">Semirigid T3-T10 (1)</option>
+                    <option value="0">Rigid S2-S5 (0)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="sins-pain-select" class="field-label">Mechanical Pain</label>
+                  <select id="sins-pain-select" class="select-control">
+                    <option value="3" selected>Yes — Mechanical Pain (3)</option>
+                    <option value="1">Occasional Non-Mechanical (1)</option>
+                    <option value="0">Pain-Free Lesion (0)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="sins-bone-select" class="field-label">Bone Lesion</label>
+                  <select id="sins-bone-select" class="select-control">
+                    <option value="2" selected>Lytic (2)</option>
+                    <option value="1">Mixed Lytic/Blastic (1)</option>
+                    <option value="0">Blastic (0)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="sins-align-select" class="field-label">Alignment</label>
+                  <select id="sins-align-select" class="select-control">
+                    <option value="4">Subluxation / Translation (4)</option>
+                    <option value="2" selected>De Novo Kyphosis / Scoliosis (2)</option>
+                    <option value="0">Normal Alignment (0)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="sins-collapse-select" class="field-label">Body Collapse</label>
+                  <select id="sins-collapse-select" class="select-control">
+                    <option value="3">&gt; 50% Collapse (3)</option>
+                    <option value="2" selected>&lt; 50% Collapse (2)</option>
+                    <option value="1">No Collapse, &gt;50% Body Involved (1)</option>
+                    <option value="0">None (0)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="sins-post-select" class="field-label">Posterolateral</label>
+                  <select id="sins-post-select" class="select-control">
+                    <option value="3">Bilateral Pedicle/Facet (3)</option>
+                    <option value="1" selected>Unilateral (1)</option>
+                    <option value="0">None (0)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="noms-bilsky-select" class="field-label">Bilsky ESCC Grade</label>
+                  <select id="noms-bilsky-select" class="select-control">
+                    <option value="0">0 — Bone Only</option>
+                    <option value="1a">1a — Epidural Impingement, No Thecal Sac Indentation</option>
+                    <option value="1b">1b — Thecal Sac Deformation, No Cord Abutment</option>
+                    <option value="1c">1c — Cord Abutment Without Compression</option>
+                    <option value="2" selected>2 — Cord Compression, CSF Still Visible</option>
+                    <option value="3">3 — Severe Cord Compression, No CSF Visible</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="noms-radio-select" class="field-label">Radiosensitivity</label>
+                  <select id="noms-radio-select" class="select-control">
+                    <option value="resistant" selected>Radioresistant (RCC, NSCLC, Sarcoma)</option>
+                    <option value="sensitive">Radiosensitive (Myeloma, Lymphoma)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="noms-fit-select" class="field-label">Systemic Fitness</label>
+                  <select id="noms-fit-select" class="select-control">
+                    <option value="fit" selected>Operable / Fit for Surgery</option>
+                    <option value="unfit">High Risk / Medically Unfit</option>
+                  </select>
+                </div>
+              </div>
+              <div id="sins-noms-result-box" class="alert-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Cervical Myelopathy and OPLL K-Line, MSCC/MCC and mJOA -->
+      <section id="tab-panel-2" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-2" hidden>
+        <div class="section-card stack-sm">
+          <h2>Cervical OPLL K-Line &amp; Myelopathy Scenarios</h2>
+          <div id="cervical-phantom-grid" class="preset-chip-grid" role="group" aria-label="Cervical myelopathy and OPLL scenarios"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="section-card stack-sm">
+            <div class="btn-row" style="justify-content: space-between;">
+              <h3 style="margin:0;">Sagittal C2–C7 K-Line &amp; Cord Compression Visualizer</h3>
+              <div class="btn-row">
+                <button type="button" id="cervical-reset-btn" class="btn-secondary">Reset Cervical Phantom</button>
+                <button type="button" id="cervical-clear-mri-btn" class="btn-secondary">Clear Local MRI/CT</button>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="cervical-mri-upload" class="field-label">Local Sagittal MRI / CT (Zero Upload)</label>
+                <input id="cervical-mri-upload" class="input-control" type="file" accept="image/*" />
+              </div>
+              <div class="field-group">
+                <label for="cervical-facing-select" class="field-label">Radiograph / MRI Facing</label>
+                <select id="cervical-facing-select" class="select-control">
+                  <option value="right">Anterior Right (Standard)</option>
+                  <option value="left">Anterior Left</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="cervical-mri-opacity" class="field-label">MRI/CT Background Opacity</label>
+                <input id="cervical-mri-opacity" class="range-control" type="range" min="0.15" max="1" step="0.05" value="0.78" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="cervical-c2c7-range" class="field-label">
+                  C2–C7 Sagittal Alignment: <strong id="cervical-c2c7-val">+14°</strong>
+                </label>
+                <input id="cervical-c2c7-range" class="range-control" type="range" min="-20" max="28" step="1" value="14" />
+              </div>
+              <div class="field-group">
+                <label for="cervical-opll-range" class="field-label">
+                  Anterior OPLL / Osteophyte Occupancy: <strong id="cervical-opll-val">34%</strong>
+                </label>
+                <input id="cervical-opll-range" class="range-control" type="range" min="10" max="85" step="1" value="34" />
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="cervical-canvas" width="640" height="500" aria-label="Interactive cervical C2-C7 K-line and OPLL canvas"></canvas>
+            </div>
+
+            <div id="cervical-kline-banner" class="alert-box"></div>
+            <div id="cervical-clinical-note" class="alert-box"></div>
+          </div>
+
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>Cord &amp; Canal Caliper KPIs</h3>
+              <div class="kpi-strip">
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">K-Line Status</div>
+                  <div id="cervical-kpi-kline" class="kpi-tile-val">K-Line (+)</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">MSCC (%)</div>
+                  <div id="cervical-kpi-mscc" class="kpi-tile-val">27.1%</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">MCC (%)</div>
+                  <div id="cervical-kpi-mcc" class="kpi-tile-val">33.1%</div>
+                </div>
+                <div class="kpi-tile">
+                  <div class="kpi-tile-label">Pavlov Ratio</div>
+                  <div id="cervical-kpi-pavlov" class="kpi-tile-val">0.82</div>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field-group">
+                  <label for="cal-da-input" class="field-label">Cord Above d_a (mm)</label>
+                  <input id="cal-da-input" class="input-control" type="number" min="3" max="14" step="0.1" value="8.6" />
+                </div>
+                <div class="field-group">
+                  <label for="cal-di-input" class="field-label">Cord Max Comp d_i (mm)</label>
+                  <input id="cal-di-input" class="input-control" type="number" min="1" max="12" step="0.1" value="6.2" />
+                </div>
+                <div class="field-group">
+                  <label for="cal-db-input" class="field-label">Cord Below d_b (mm)</label>
+                  <input id="cal-db-input" class="input-control" type="number" min="3" max="14" step="0.1" value="8.4" />
+                </div>
+                <div class="field-group">
+                  <label for="cal-cap-a-input" class="field-label">Canal Above D_a (mm)</label>
+                  <input id="cal-cap-a-input" class="input-control" type="number" min="6" max="24" step="0.1" value="14.5" />
+                </div>
+                <div class="field-group">
+                  <label for="cal-cap-i-input" class="field-label">Canal Min D_i (mm)</label>
+                  <input id="cal-cap-i-input" class="input-control" type="number" min="2" max="20" step="0.1" value="9.6" />
+                </div>
+                <div class="field-group">
+                  <label for="cal-cap-b-input" class="field-label">Canal Below D_b (mm)</label>
+                  <input id="cal-cap-b-input" class="input-control" type="number" min="6" max="24" step="0.1" value="14.2" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="cal-bodyw-input" class="field-label">Vertebral Body AP Width (mm, for Pavlov/Torg Ratio)</label>
+                <input id="cal-bodyw-input" class="input-control" type="number" min="10" max="26" step="0.1" value="17.5" />
+              </div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <h3>mJOA (0–18) &amp; Nurick (0–5) Myelopathy Bench</h3>
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="mjoa-upper-select" class="field-label">Upper Extremity Motor (0–5)</label>
+                  <select id="mjoa-upper-select" class="select-control">
+                    <option value="0">0 — Unable to move hands</option>
+                    <option value="1">1 — Unable to eat with spoon, moves hands</option>
+                    <option value="2">2 — Unable to button shirt, eats with spoon</option>
+                    <option value="3">3 — Buttons shirt with great difficulty</option>
+                    <option value="4" selected>4 — Buttons shirt with slight difficulty</option>
+                    <option value="5">5 — No upper limb dysfunction</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="mjoa-lower-select" class="field-label">Lower Extremity Motor (0–7)</label>
+                  <select id="mjoa-lower-select" class="select-control">
+                    <option value="0">0 — Complete motor &amp; sensory loss</option>
+                    <option value="1">1 — Sensory preserved, unable to move legs</option>
+                    <option value="2">2 — Moves legs, unable to walk</option>
+                    <option value="3">3 — Walks on flat floor with aid</option>
+                    <option value="4">4 — Walks stairs with handrail</option>
+                    <option value="5" selected>5 — Moderate instability, stairs without rail</option>
+                    <option value="6">6 — Mild instability, smooth gait unaided</option>
+                    <option value="7">7 — No lower limb dysfunction</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="mjoa-sensory-select" class="field-label">Upper Extremity Sensory (0–3)</label>
+                  <select id="mjoa-sensory-select" class="select-control">
+                    <option value="0">0 — Complete loss of hand sensation</option>
+                    <option value="1">1 — Severe sensory loss or pain</option>
+                    <option value="2" selected>2 — Mild sensory loss</option>
+                    <option value="3">3 — No sensory loss</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="mjoa-sphincter-select" class="field-label">Sphincter Dysfunction (0–3)</label>
+                  <select id="mjoa-sphincter-select" class="select-control">
+                    <option value="0">0 — Unable to micturate voluntarily</option>
+                    <option value="1">1 — Marked micturition difficulty</option>
+                    <option value="2">2 — Mild-to-moderate difficulty</option>
+                    <option value="3" selected>3 — Normal sphincter function</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="nurick-grade-select" class="field-label">Nurick Disability Grade (0–5)</label>
+                <select id="nurick-grade-select" class="select-control">
+                  <option value="0">Grade 0 — Root signs only, no cord signs</option>
+                  <option value="1">Grade 1 — Cord signs, no gait difficulty</option>
+                  <option value="2" selected>Grade 2 — Slight gait difficulty, full-time work intact</option>
+                  <option value="3">Grade 3 — Gait difficulty limits work, walks unaided</option>
+                  <option value="4">Grade 4 — Walks only with walker or assistance</option>
+                  <option value="5">Grade 5 — Chairbound or bedridden</option>
+                </select>
+              </div>
+              <div id="mjoa-result-box" class="alert-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Spinal TB (Pott's), Rajasekaran Spine-at-Risk, SITE and Spine Plan -->
+      <section id="tab-panel-3" class="tab-panel stack-md" role="tabpanel" aria-labelledby="tab-btn-3" hidden>
+        <div class="section-card stack-sm">
+          <h2>Spinal Tuberculosis (Pott's) &amp; De Novo Spondylodiscitis Scenarios</h2>
+          <div id="pott-scenario-grid" class="preset-chip-grid" role="group" aria-label="Spinal infection and Pott deformity scenarios"></div>
+        </div>
+
+        <div class="grid-asymmetric">
+          <div class="section-card stack-sm">
+            <h3>Vertebral Body Loss (VBL) &amp; Rajasekaran Pediatric Spine-at-Risk</h3>
+            <div class="grid-3">
+              <div class="field-group">
+                <label for="pott-age-input" class="field-label">Patient Age (yrs)</label>
+                <input id="pott-age-input" class="input-control" type="number" min="1" max="95" step="1" value="5" />
+              </div>
+              <div class="field-group">
+                <label for="pott-region-select" class="field-label">Spinal Region</label>
+                <select id="pott-region-select" class="select-control">
+                  <option value="thoracolumbar" selected>Thoracolumbar Junction (T11–L2)</option>
+                  <option value="thoracic">Thoracic (T1–T10)</option>
+                  <option value="lumbar">Lumbar (L3–L5)</option>
+                  <option value="cervical">Cervical (C1–C7)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="pott-kyphosis-input" class="field-label">Presenting Kyphosis (°)</label>
+                <input id="pott-kyphosis-input" class="input-control" type="number" min="0" max="120" step="1" value="38" />
+              </div>
+              <div class="field-group">
+                <label for="pott-vbl1-input" class="field-label">Level 1 VBL Fraction (0–1)</label>
+                <input id="pott-vbl1-input" class="input-control" type="number" min="0" max="1" step="0.05" value="0.85" />
+              </div>
+              <div class="field-group">
+                <label for="pott-vbl2-input" class="field-label">Level 2 VBL Fraction (0–1)</label>
+                <input id="pott-vbl2-input" class="input-control" type="number" min="0" max="1" step="0.05" value="0.75" />
+              </div>
+              <div class="field-group">
+                <label for="pott-vbl3-input" class="field-label">Level 3 VBL Fraction (0–1)</label>
+                <input id="pott-vbl3-input" class="input-control" type="number" min="0" max="1" step="0.05" value="0.45" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <label class="check-item"><input type="checkbox" id="pott-sign-facet" checked /> 1. Facet Joint Separation (Spine-at-Risk)</label>
+              <label class="check-item"><input type="checkbox" id="pott-sign-retropulsion" checked /> 2. Posterior Fragment Retropulsion</label>
+              <label class="check-item"><input type="checkbox" id="pott-sign-lateral" /> 3. Lateral Coronal Translation (AP view)</label>
+              <label class="check-item"><input type="checkbox" id="pott-sign-toppling" checked /> 4. Anterior Toppling Sign (&gt;50%)</label>
+            </div>
+            <label class="check-item"><input type="checkbox" id="pott-neuro-check" checked /> Active Myelopathy / Pott Paraplegia or Sphincter Deficit</label>
+
+            <div class="kpi-strip">
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Total VBL Sum</div>
+                <div id="pott-kpi-vbl" class="kpi-tile-val">2.05</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Pred. Final Gibbus</div>
+                <div id="pott-kpi-gibbus" class="kpi-tile-val">68.0°</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">Spine-at-Risk</div>
+                <div id="pott-kpi-risk" class="kpi-tile-val">3 / 4</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-tile-label">SITE Score</div>
+                <div id="pott-kpi-site" class="kpi-tile-val">4 / 15</div>
+              </div>
+            </div>
+
+            <div id="pott-svg-container" class="svg-frame"></div>
+            <div id="pott-triage-banner" class="alert-box"></div>
+          </div>
+
+          <div class="stack-md">
+            <div class="section-card stack-sm">
+              <h3>SITE Spondylodiscitis Instability Score (3–15 pts)</h3>
+              <div class="grid-2">
+                <div class="field-group">
+                  <label for="site-neuro-select" class="field-label">1. Neurology (0–3)</label>
+                  <select id="site-neuro-select" class="select-control">
+                    <option value="0">0 — Acute Plegia / Sphincter Deficit (Urgent Override)</option>
+                    <option value="1" selected>1 — Motor Deficit (ASIA D / Progressive)</option>
+                    <option value="2">2 — Sensory / Radicular Pain Only</option>
+                    <option value="3">3 — Neurologically Intact</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="site-loc-select" class="field-label">2. Spinal Location (1–4)</label>
+                  <select id="site-loc-select" class="select-control">
+                    <option value="1" selected>1 — Junctional (O-C2/C7-T2/T11-L2/L5-S1)</option>
+                    <option value="2">2 — Cervical Mobile (C3–C6)</option>
+                    <option value="3">3 — Lumbar Mobile (L2–L5)</option>
+                    <option value="4">4 — Thoracic Semirigid / Sacrum</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="site-rad-select" class="field-label">3. Radiology &amp; Canal (1–5)</label>
+                  <select id="site-rad-select" class="select-control">
+                    <option value="1" selected>1 — Severe Collapse (&gt;50%), Kyphosis, Translation</option>
+                    <option value="2">2 — Epidural Abscess / Impingement or &lt;50% Collapse</option>
+                    <option value="3">3 — Moderate Endplate Destruction, No Impingement</option>
+                    <option value="4">4 — Early Discitis / Phlegmon Only</option>
+                    <option value="5">5 — Intact Bone Architecture</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="site-pain-select" class="field-label">4. Pain &amp; Ambulation (0–2)</label>
+                  <select id="site-pain-select" class="select-control">
+                    <option value="0" selected>0 — Severe Mechanical Pain / Non-Ambulatory</option>
+                    <option value="1">1 — Moderate Pain, Ambulates With Support</option>
+                    <option value="2">2 — Mild Pain, Fully Ambulatory</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="site-host-select" class="field-label">5. Host Comorbidities (0–1)</label>
+                <select id="site-host-select" class="select-control">
+                  <option value="0">0 — Immunosuppressed / IVDU / Uncontrolled DM / Renal</option>
+                  <option value="1" selected>1 — Immunocompetent Host</option>
+                </select>
+              </div>
+              <div id="site-result-box" class="alert-box"></div>
+            </div>
+
+            <div class="section-card stack-sm">
+              <div class="btn-row" style="justify-content: space-between;">
+                <h3 style="margin:0;">Surgical vs Medical TB Surveillance Sheet</h3>
+                <div class="btn-row">
+                  <button type="button" id="export-spine-plan-json-btn" class="btn-secondary">Export Plan JSON</button>
+                  <button type="button" id="trigger-print-plan-btn" class="btn-primary">Print Spine Summary</button>
+                </div>
+              </div>
+              <ul id="pott-surveillance-list" class="check-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verified Clinical Evidence Band -->
+      <section id="references-section" class="references-band" aria-labelledby="refs-heading">
+        <h2 id="refs-heading" style="margin-top:0;">Verified Peer-Reviewed Evidence Base (5 PubMed Citations)</h2>
+        <div id="references-grid" class="ref-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- B and W Printable Spine Planning Summary (@media print) -->
+  <section id="printable-report" aria-label="Printable Spine Surgical Plan"></section>
+
+  <!-- Footer -->
+  <footer class="portal-footer no-print">
+    <div class="container">
+      <strong>OpenSpineSuite — Non-SaMD Educational &amp; Open-Science Spine Biomechanics &amp; Triage Suite</strong> ·
+      Part of <a href="https://prazg.github.io/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">prazg.github.io</a> ·
+      MIT License © 2026 Dr Prajwal Ghimire · Zero external CDNs · Zero patient data stored or transmitted.
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
