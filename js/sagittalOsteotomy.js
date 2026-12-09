@@ -10,17 +10,17 @@ export const SPINE_STAGE_PMID_REFERENCES = [
   {
     pmid: '23756751',
     url: 'https://pubmed.ncbi.nlm.nih.gov/23756751/',
-    citation: 'Schwab FJ et al. Radiographical spinopelvic parameters and disability in adult spinal deformity (SRS-Schwab). Spine. 2013;38(13):E803-E812.'
+    citation: 'Terran J, Schwab F, Shaffrey CI, et al. The SRS-Schwab adult spinal deformity classification: assessment and clinical correlations based on a prospective operative and nonoperative cohort. Neurosurgery. 2013;73(4):559-568.'
   },
   {
     pmid: '20562730',
     url: 'https://pubmed.ncbi.nlm.nih.gov/20562730/',
-    citation: 'Fisher CG et al. A novel classification system for spinal instability in neoplastic disease (SINS). Spine. 2010;35(22):E1221-E1229.'
+    citation: 'Fisher CG et al. A novel classification system for spinal instability in neoplastic disease (SINS). Spine (Phila Pa 1976). 2010;35(22):E1221-E1229.'
   },
   {
     pmid: '16307197',
     url: 'https://pubmed.ncbi.nlm.nih.gov/16307197/',
-    citation: 'Vaccaro AR et al. Thoracolumbar Injury Classification and Severity Score (TLICS). Spine. 2005;30(20):2325-2333.'
+    citation: 'Lee JY, Vaccaro AR, Lim MR, et al. Thoracolumbar injury classification and severity score: a new paradigm for the treatment of thoracolumbar spine trauma (TLICS). J Orthop Sci. 2005;10(6):671-675.'
   }
 ];
 

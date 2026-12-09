@@ -357,7 +357,7 @@ export function formatPrintableSpineReportHtml(snap) {
     <h2>2. Cervical Myelopathy, OPLL K-Line &amp; Cord Caliper</h2>
     <table>
       <thead>
-        <tr><th>K-Line Status (PMID 19092610 / ref 19050663)</th><th>MSCC / MCC / Pavlov</th><th>mJOA (0–18) &amp; Nurick (0–5)</th><th>Surgical Approach Consideration</th></tr>
+        <tr><th>K-Line Status (PMID 19092610)</th><th>MSCC / MCC / Pavlov</th><th>mJOA (0–18) &amp; Nurick (0–5)</th><th>Surgical Approach Consideration</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -388,7 +388,7 @@ export function formatPrintableSpineReportHtml(snap) {
     </ul>
 
     <div style="font-size:8.5pt; margin-top: 10pt; border-top: 1px solid #000; padding-top: 4pt;">
-      <strong>Verified References (PMIDs):</strong> 23756751 (SRS-Schwab), 20562730 (SINS), 16307197 (TLICS), 19092610 / 19050663 (Cervical K-Line), 11964635 / 11603534 (Rajasekaran Pott Deformity).
+      <strong>Verified References (PMIDs):</strong> 23756751 (SRS-Schwab), 20562730 (SINS), 16307197 (TLICS), 19092610 (Fujiyoshi Cervical K-Line), 11964635 / 11603534 (Rajasekaran Pott Deformity).
     </div>
   `;
 }

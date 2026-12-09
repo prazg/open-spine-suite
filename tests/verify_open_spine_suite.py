@@ -37,11 +37,11 @@ VOID_HTML_ELEMENTS = frozenset(
 )
 
 VERIFIED_PMIDS = [
-    "23756751",  # Schwab 2013 SRS-Schwab Adult Spinal Deformity
+    "23756751",  # Terran / Schwab 2013 SRS-Schwab Adult Spinal Deformity
     "20562730",  # Fisher 2010 SINS
-    "16307197",  # Vaccaro 2005 TLICS
-    "19050663",  # Cervical OPLL K-Line ref
-    "11964635",  # Rajasekaran Spinal TB deformity
+    "16307197",  # Lee / Vaccaro 2005 TLICS
+    "19092610",  # Fujiyoshi T et al. 2008 Cervical OPLL K-Line
+    "11964635",  # Rajasekaran 2002 Spinal TB deformity
 ]
 
 

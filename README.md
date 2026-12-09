@@ -28,10 +28,10 @@ OpenSpineSuite is a **zero-build, zero-PHI, offline-first Progressive Web App (P
 
 ## Verified Peer-Reviewed Literature (5 Core PMIDs)
 
-1. **PMID 23756751:** Schwab FJ et al. *Radiographical spinopelvic parameters and disability in the setting of adult spinal deformity: a prospective multicenter analysis (SRS-Schwab).* `Spine (Phila Pa 1976)`. 2013;38(13):E803-E812.
+1. **PMID 23756751:** Terran J, Schwab F, Shaffrey CI, et al. *The SRS-Schwab adult spinal deformity classification: assessment and clinical correlations based on a prospective operative and nonoperative cohort.* `Neurosurgery`. 2013;73(4):559-568.
 2. **PMID 20562730:** Fisher CG et al. *A novel classification system for spinal instability in neoplastic disease (SINS).* `Spine (Phila Pa 1976)`. 2010;35(22):E1221-E1229.
-3. **PMID 16307197:** Vaccaro AR et al. *A new classification of thoracolumbar injuries (TLICS).* `Spine (Phila Pa 1976)`. 2005;30(20):2325-2333.
-4. **PMID 19092610 (Ref PMID 19050663):** Fujiyoshi T, Yamazaki M, Kawabe J, et al. *A new concept for making decisions regarding the surgical approach for cervical OPLL: the K-line.* `Spine (Phila Pa 1976)`. 2008;33(26):E990-E993.
+3. **PMID 16307197:** Lee JY, Vaccaro AR, Lim MR, et al. *Thoracolumbar injury classification and severity score: a new paradigm for the treatment of thoracolumbar spine trauma (TLICS).* `J Orthop Sci`. 2005;10(6):671-675.
+4. **PMID 19092610:** Fujiyoshi T, Yamazaki M, Kawabe J, et al. *A new concept for making decisions regarding the surgical approach for cervical ossification of the posterior longitudinal ligament: the K-line.* `Spine (Phila Pa 1976)`. 2008;33(26):E990-E993.
 5. **PMID 11964635 (Companion JBJS 2001 PMID 11603534):** Rajasekaran S. *The problem of deformity in spinal tuberculosis.* `Clin Orthop Relat Res`. 2002;(398):85-92 (and *The natural history of post-tubercular kyphosis in children*, `J Bone Joint Surg Br`. 2001;83-B(7):954-962).
 
 ---

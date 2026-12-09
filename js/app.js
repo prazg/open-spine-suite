@@ -505,8 +505,7 @@ function renderReferencesBand() {
     .map(
       (r) => `
       <article class="ref-card">
-        <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">PMID ${esc(r.primaryPmid || r.pmid)} ↗</a>
-        ${r.primaryPmid && r.primaryPmid !== r.pmid ? `<span class="badge" style="margin-left:0.35rem;">Ref ${esc(r.pmid)}</span>` : ''}
+        <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">PMID ${esc(r.pmid)} ↗</a>
         ${r.companionPmid ? `<span class="badge" style="margin-left:0.35rem;">JBJS 2001: ${esc(r.companionPmid)}</span>` : ''}
         <p style="margin:0.4rem 0 0; color:var(--text-secondary);">${esc(r.citation)}</p>
       </article>

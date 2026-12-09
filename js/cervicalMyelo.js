@@ -1,16 +1,15 @@
 /**
  * Tab 2 Domain Engine:
- * - Cervical Myelopathy & OPLL K-Line Geometric Caliper (Fujiyoshi / K-Line 2008, PMID 19092610; ref 19050663)
+ * - Cervical Myelopathy & OPLL K-Line Geometric Caliper (Fujiyoshi T et al., Spine 2008, PMID 19092610)
  * - Maximum Spinal Cord Compression (MSCC %), Maximum Canal Compromise (MCC %) & Pavlov/Torg Ratio
  * - Modified JOA (mJOA 0-18) & Nurick (0-5) Disability Grader
  */
 
 export const CERVICAL_PMID_REFERENCE = {
-  pmid: '19050663',
-  primaryPmid: '19092610',
+  pmid: '19092610',
   url: 'https://pubmed.ncbi.nlm.nih.gov/19092610/',
   citation:
-    'Fujiyoshi T, Yamazaki M, Kawabe J, et al. A new concept for making decisions regarding the surgical approach for cervical OPLL: the K-line. Spine (Phila Pa 1976). 2008;33(26):E990-E993 (PMID 19092610; prompt index ref 19050663).'
+    'Fujiyoshi T, Yamazaki M, Kawabe J, et al. A new concept for making decisions regarding the surgical approach for cervical ossification of the posterior longitudinal ligament: the K-line. Spine (Phila Pa 1976). 2008;33(26):E990-E993.'
 };
 
 export const CERVICAL_PHANTOMS = [
