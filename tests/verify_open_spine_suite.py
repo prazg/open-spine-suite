@@ -606,6 +606,15 @@ def main() -> int:
         f"Missing PMIDs in code or README: {missing_pmids}",
     )
 
+    check(
+        "Number(inputs.neurologyPts) ?? 3" not in pott_src
+        and "numOr(safeInputs.neurologyPts, 3)" in pott_src
+        and "parseInt(e.target.value, 10) || 30" not in app_src
+        and "Number.isFinite(parsed) ? parsed : 30" in app_src,
+        "SITE score NaN-safe numeric guards & zero-safe cervical OPLL % slider verified",
+        "SITE Number() ?? NaN bug or falsy-zero OPLL % bug detected",
+    )
+
     print("\n" + "=" * 76)
     if failures:
         print(f"VERIFICATION FAILED: {len(failures)} check(s) failed, {passed} passed.")

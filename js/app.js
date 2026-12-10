@@ -721,7 +721,8 @@ function init() {
     updateCervicalPipeline();
   });
   document.getElementById('cervical-opll-range').addEventListener('input', (e) => {
-    state.cervicalOpllPct = parseInt(e.target.value, 10) || 30;
+    const parsed = parseInt(e.target.value, 10);
+    state.cervicalOpllPct = Number.isFinite(parsed) ? parsed : 30;
     document.getElementById('cervical-opll-val').textContent = `${state.cervicalOpllPct}%`;
     state.cervicalLandmarks = buildLandmarksFromAngles({
       c2c7AngleDeg: state.cervicalC2C7Deg,

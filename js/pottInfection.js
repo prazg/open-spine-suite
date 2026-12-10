@@ -176,12 +176,19 @@ export function computePottDeformity(inputs) {
  * Evaluates SITE (Spinal Infection Treatment Evaluation) Score (3-15 / 0-15 points).
  * Lower scores = higher instability / surgical indication; higher scores = conservative management.
  */
-export function evaluateSiteScore(inputs) {
-  const neurologyPts = clamp(Number(inputs.neurologyPts) ?? 3, 0, 3);
-  const locationPts = clamp(Number(inputs.locationPts) ?? 3, 1, 4);
-  const radiologyPts = clamp(Number(inputs.radiologyPts) ?? 3, 1, 5);
-  const painPts = clamp(Number(inputs.painPts) ?? 1, 0, 2);
-  const hostPts = clamp(Number(inputs.hostPts) ?? 1, 0, 1);
+function numOr(val, fallback) {
+  if (val === '' || val === null || val === undefined) return fallback;
+  const n = Number(val);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+export function evaluateSiteScore(inputs = {}) {
+  const safeInputs = inputs || {};
+  const neurologyPts = clamp(numOr(safeInputs.neurologyPts, 3), 0, 3);
+  const locationPts = clamp(numOr(safeInputs.locationPts, 3), 1, 4);
+  const radiologyPts = clamp(numOr(safeInputs.radiologyPts, 3), 1, 5);
+  const painPts = clamp(numOr(safeInputs.painPts, 1), 0, 2);
+  const hostPts = clamp(numOr(safeInputs.hostPts, 1), 0, 1);
 
   const siteTotal = neurologyPts + locationPts + radiologyPts + painPts + hostPts;
   const acutePlegiaOverride = neurologyPts === 0;
